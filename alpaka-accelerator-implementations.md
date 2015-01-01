@@ -4,10 +4,11 @@ Accelerator implementations:
 
 |alpaka|serial|threads|fibers|OpenMP|CUDA|
 |---|---|---|---|---|---|
+|Devices|Host Core|Host Cores|Host Core|Host Cores|NVIDIA GPUs|
 |Lib/API|n/a|std::thread|boost::fibers::fiber|OpenMP 2.0|CUDA 6.5|
 |Kernel execution|n/a|std::thread(kernel)|boost::fibers::fiber(kernel)|omp_set_dynamic(0), #pragma omp parallel num_threads(iNumKernelsInBlock)|cudaConfigureCall, cudaSetupArgument, cudaLaunch|
 |Execution strategy grid-blocks|sequential|sequential|sequential|sequential|undefined|
-|Execution strategy block-kernels|sequential|preemptive multitasking|cooperative multithreading|preemptive multitasking|lockstep|
+|Execution strategy block-kernels|sequential|preemptive multitasking|cooperative multithreading|preemptive multitasking|lock-step within warps|
 |getIdx|n/a|*block-kernel*: mapping of std::this_thread::get_id() *grid-block*: member variable|*block-kernel*: mapping of std::this_fiber::get_id() *grid-block*: member variable|*block-kernel*: omp_get_thread_num() to 3D index mapping *grid-block*: member variable|threadIdx, blockIdx|
 |getExtent|member variables|member variables|member variables|member variables|gridDim, blockDim|
 |getBlockSharedExternMem|allocated in memory prior to kernel execution|allocated in memory prior to kernel execution|allocated in memory prior to kernel execution|allocated in memory prior to kernel execution|\__shared__|
