@@ -2,11 +2,12 @@ Kernel functor requirements:
 
 ```C++
 template<typename TAcc = alpaka::IAcc<>>    // Templated on the accelerator type.
-struct MyFunctor :
-    public TAcc                             // Inherits from the interfaced accelerator implementation.
+struct MyFunctor         
 {
-    ALPAKA_FCT_ACC                     // Macro marking the function to be executable on alle accelerators.
-    void operator()( ... )                  // The function / kernel to execute.
+    ALPAKA_FCT_ACC                          // Macro marking the function to be executable on alle accelerators.
+    void operator()(                        // The function / kernel to execute.
+        TAcc const & acc,                   // The interfaced accelerator implementation.
+        ... )                  
     { 
         ... 
     }
