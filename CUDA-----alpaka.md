@@ -62,7 +62,7 @@ The following tables list the functions available in the [CUDA Runtime API](http
 |CUDA|alpaka|
 |---|---|
 |cudaArrayGetInfo|-|
-|cudaFree|*automatic memory managemt with reference counted memory handles*|
+|cudaFree|*automatic memory management with reference counted memory handles*|
 |cudaFreeArray|-|
 |cudaFreeHost|delete|
 |cudaFreeMipmappedArray|-|
