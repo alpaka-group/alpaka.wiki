@@ -86,7 +86,7 @@ The following tables list the functions available in the [CUDA Runtime API](http
 |cudaMemcpy|alpaka::mem::copy(memBufDst, memBufSrc, extents1D)|
 |cudaMemcpy2D|alpaka::mem::copy(memBufDst, memBufSrc, extents2D)|
 |cudaMemcpy2DArrayToArray|TODO|
-|cudaMemcpy2DAsync|alpaka::mem::copy(memBufDst, memBufSrc, extents1D, stream)|
+|cudaMemcpy2DAsync|alpaka::mem::copy(memBufDst, memBufSrc, extents2D, stream)|
 |cudaMemcpy2DFromArray|TODO|
 |cudaMemcpy2DFromArrayAsync|TODO|
 |cudaMemcpy2DToArray|TODO|
@@ -99,14 +99,14 @@ The following tables list the functions available in the [CUDA Runtime API](http
 |cudaMemcpyAsync|alpaka::mem::copy(memBufDst, memBufSrc, extents1D, stream)|
 |cudaMemcpyFromArray|TODO|
 |cudaMemcpyFromArrayAsync|TODO|
-|cudaMemcpyFromSymbol|TODO|
-|cudaMemcpyFromSymbolAsync|TODO|
+|cudaMemcpyFromSymbol|-|
+|cudaMemcpyFromSymbolAsync|-|
 |cudaMemcpyPeer|TODO|
 |cudaMemcpyPeerAsync|TODO|
 |cudaMemcpyToArray|TODO|
 |cudaMemcpyToArrayAsync|TODO|
-|cudaMemcpyToSymbol|TODO|
-|cudaMemcpyToSymbolAsync|TODO|
+|cudaMemcpyToSymbol|-|
+|cudaMemcpyToSymbolAsync|-|
 |cudaMemset|alpaka::mem::set(memBufDst, std::uint8_t byte, extents1D)|
 |cudaMemset2D|alpaka::mem::set(memBufDst, std::uint8_t byte, extents2D)|
 |cudaMemset2DAsync|alpaka::mem::set(memBufDst, std::uint8_t byte, extents2D, stream)|
