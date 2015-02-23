@@ -15,7 +15,7 @@ Accelerator implementations:
 |allocBlockSharedMem|master thread allocates|syncBlockKernels -> master thread allocates -> syncBlockKernels|syncBlockKernels -> master thread allocates -> syncBlockKernels|syncBlockKernels -> master thread allocates -> syncBlockKernels|\__shared__|
 |syncBlockKernels|n/a|barrier|barrier|#pragma omp barrier|__syncthreads|
 |atomicOp|n/a|std::lock_guard< std::mutex >|n/a|#pragma omp critical *or* omp_set_lock, omp_unset_lock|atomicXXX|
-|ALPAKA_FCT_HOST_ACC, ALPAKA_FCT_ACC, ALPAKA_FCT_HOST|inline|inline|inline|inline|\__device__, \__host__, \__forceinline__, \__global__|
+|ALPAKA_FCT_HOST_ACC, ALPAKA_FCT_ACC, ALPAKA_FCT_HOST|inline|inline|inline|inline|\__device__, \__host__, \__forceinline__|
 
 
 **Kernel extern**
