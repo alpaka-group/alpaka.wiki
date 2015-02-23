@@ -5,9 +5,9 @@ template<
     typename TAcc = alpaka::IAcc<>>    // Templated on the accelerator type.
 struct MyFunctor         
 {
-    ALPAKA_FCT_ACC                          // Macro marking the function to be executable on alle accelerators.
-    void operator()(                        // The function / kernel to execute.
-        TAcc const & acc,                   // The interfaced accelerator implementation.
+    ALPAKA_FCT_ACC                     // Macro marking the function to be executable on all accelerators.
+    void operator()(                   // The function / kernel to execute.
+        TAcc const & acc,              // The interfaced accelerator implementation.
         ... ) const                  
     {
         ... 
