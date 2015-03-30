@@ -25,7 +25,7 @@ The following tables list the functions available in the [CUDA Runtime API](http
 |cudaIpcGetMemHandle|-|
 |cudaIpcOpenEventHandle|-|
 |cudaIpcOpenMemHandle|-|
-|cudaSetDevice|void alpaka::device::DeviceManager<TAcc>::setCurrentDevice(alpaka::device::Device<TAcc> device)|
+|cudaSetDevice|void alpaka::device::DevMan<TAcc>::setCurrentDevice(alpaka::device::Device<TAcc> device)|
 |cudaSetDeviceFlags|-|
 |cudaSetValidDevices|-|
 
