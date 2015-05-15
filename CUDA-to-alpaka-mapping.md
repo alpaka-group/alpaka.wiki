@@ -15,20 +15,20 @@ The following tables list the functions available in the [CUDA Runtime API](http
 |cudaDeviceGetPCIBusId|-|
 |cudaDeviceGetSharedMemConfig|-|
 |cudaDeviceGetStreamPriorityRange|-|
-|cudaDeviceReset|-|
+|cudaDeviceReset|alpaka::dev::reset(device)|
 |cudaDeviceSetCacheConfig|-|
 |cudaDeviceSetLimit|-|
 |cudaDeviceSetSharedMemConfig|-|
-|cudaDeviceSynchronize|TODO|
-|cudaGetDevice|<ul><li>alpaka::dev::GetDeviceT< TAcc > alpaka::dev::GetDevManT< TAcc >::getCurrentDevice()</li><li>alpaka::dev::GetDeviceT< TAcc > alpaka::dev::GetDevManT< TAcc >::getDeviceByIndex(std::size_t uiIndex)</li></ul>|
+|cudaDeviceSynchronize|void alpaka::wait::wait(device)|
+|cudaGetDevice|<ul><li>alpaka::dev::GetDevManT< TAcc >::getCurrentDevice()</li><li>alpaka::dev::GetDevManT< TAcc >::getDeviceByIndex(std::size_t uiIndex)</li></ul>|
 |cudaGetDeviceCount|std::size_t alpaka::dev::GetDevManT< TAcc >::getDeviceCount()|
-|cudaGetDeviceProperties|alpaka::dev::DevProps alpaka::dev::getProps(device) *NOTE: not all properties available*|
+|cudaGetDeviceProperties|<ul><li>alpaka::dev::DevProps alpaka::dev::getProps(device)</li><li>alpaka::acc::getAccDevProps(acc)</li></ul> *NOTE: not all properties available*|
 |cudaIpcCloseMemHandle|-|
 |cudaIpcGetEventHandle|-|
 |cudaIpcGetMemHandle|-|
 |cudaIpcOpenEventHandle|-|
 |cudaIpcOpenMemHandle|-|
-|cudaSetDevice|void alpaka::device::DevMan<TAcc>::setCurrentDevice(alpaka::device::Device<TAcc> device)|
+|cudaSetDevice|n/a (no current device)|
 |cudaSetDeviceFlags|-|
 |cudaSetValidDevices|-|
 
@@ -38,10 +38,10 @@ The following tables list the functions available in the [CUDA Runtime API](http
 |---|---|
 |cudaStreamAddCallback|-|
 |cudaStreamAttachMemAsync|-|
-|cudaStreamCreate|alpaka::stream::GetStreamT< TAcc > stream;|
+|cudaStreamCreate|alpaka::stream::GetStreamT< TAcc > stream(device);|
 |cudaStreamCreateWithFlags|-|
 |cudaStreamCreateWithPriority|-|
-|cudaStreamDestroy|Destructor|
+|cudaStreamDestroy|n/a (Destructor)|
 |cudaStreamGetFlags|-|
 |cudaStreamGetPriority|-|
 |cudaStreamQuery|bool alpaka::stream::test(stream)|
@@ -52,9 +52,9 @@ The following tables list the functions available in the [CUDA Runtime API](http
 
 |CUDA|alpaka|
 |---|---|
-|cudaEventCreate|alpaka::event::GetEventT< TAcc > event;|
+|cudaEventCreate|alpaka::event::GetEventT< TAcc > event(device);|
 |cudaEventCreateWithFlags|-|
-|cudaEventDestroy|Destructor|
+|cudaEventDestroy|n/a (Destructor)|
 |cudaEventElapsedTime|-|
 |cudaEventQuery|bool alpaka::event::test(event)|
 |cudaEventRecord|void alpaka::event::enqueue(event)|
@@ -65,76 +65,72 @@ The following tables list the functions available in the [CUDA Runtime API](http
 |CUDA|alpaka|
 |---|---|
 |cudaArrayGetInfo|-|
-|cudaFree|*automatic memory management with reference counted memory handles*|
+|cudaFree|n/a (automatic memory management with reference counted memory handles)|
 |cudaFreeArray|-|
-|cudaFreeHost|delete|
+|cudaFreeHost|n/a|
 |cudaFreeMipmappedArray|-|
 |cudaGetMipmappedArrayLevel|-|
 |cudaGetSymbolAddress|-|
 |cudaGetSymbolSize|-|
-|cudaHostAlloc|new|
+|cudaHostAlloc|n/a|
 |cudaHostGetDevicePointer|-|
 |cudaHostGetFlags|-|
 |cudaHostRegister|-|
 |cudaHostUnregister|-|
-|cudaMalloc|alpaka::mem::alloc<TElement, TMemSpace>(extents1D)|
-|cudaMalloc3D|alpaka::mem::alloc<TElement, TMemSpace>(extents3D)|
-|cudaMalloc3DArray|TODO|
+|cudaMalloc|alpaka::mem::alloc<TElement>(device, extents1D)|
+|cudaMalloc3D|alpaka::mem::alloc<TElement>(device, extents3D)|
+|cudaMalloc3DArray|-|
 |cudaMallocArray|-|
-|cudaMallocHost|alpaka::mem::alloc<TElement, alpaka::mem::MemSpaceHost>(extents) *1D, 2D, 3D suppoorted!*|
+|cudaMallocHost|alpaka::mem::alloc<TElement>(device, extents) *1D, 2D, 3D suppoorted!*|
 |cudaMallocManaged|TODO|
 |cudaMallocMipmappedArray|-|
-|cudaMallocPitch|alpaka::mem::alloc<TElement, TMemSpace>(extents2D)|
-|cudaMemGetInfo|TODO|
+|cudaMallocPitch|alpaka::mem::alloc<TElement>(device, extents2D)|
+|cudaMemGetInfo|<ul><li>alpaka::mem::getMemBytes</li><li>alpaka::mem::getFreeMemBytes</li><ul>|
 |cudaMemcpy|alpaka::mem::copy(memBufDst, memBufSrc, extents1D)|
 |cudaMemcpy2D|alpaka::mem::copy(memBufDst, memBufSrc, extents2D)|
-|cudaMemcpy2DArrayToArray|TODO|
+|cudaMemcpy2DArrayToArray|-|
 |cudaMemcpy2DAsync|alpaka::mem::copy(memBufDst, memBufSrc, extents2D, stream)|
-|cudaMemcpy2DFromArray|TODO|
-|cudaMemcpy2DFromArrayAsync|TODO|
-|cudaMemcpy2DToArray|TODO|
-|cudaMemcpy2DToArrayAsync|TODO|
+|cudaMemcpy2DFromArray|-|
+|cudaMemcpy2DFromArrayAsync|-|
+|cudaMemcpy2DToArray|-|
+|cudaMemcpy2DToArrayAsync|-|
 |cudaMemcpy3D|alpaka::mem::copy(memBufDst, memBufSrc, extents3D)|
 |cudaMemcpy3DAsync|alpaka::mem::copy(memBufDst, memBufSrc, extents3D, stream)|
-|cudaMemcpy3DPeer|TODO|
-|cudaMemcpy3DPeerAsync|TODO|
-|cudaMemcpyArrayToArray|TODO|
+|cudaMemcpy3DPeer|alpaka::mem::copy(memBufDst, memBufSrc, extents3D)|
+|cudaMemcpy3DPeerAsync|alpaka::mem::copy(memBufDst, memBufSrc, extents3D, stream)|
+|cudaMemcpyArrayToArray|-|
 |cudaMemcpyAsync|alpaka::mem::copy(memBufDst, memBufSrc, extents1D, stream)|
-|cudaMemcpyFromArray|TODO|
-|cudaMemcpyFromArrayAsync|TODO|
+|cudaMemcpyFromArray|-|
+|cudaMemcpyFromArrayAsync|-|
 |cudaMemcpyFromSymbol|-|
 |cudaMemcpyFromSymbolAsync|-|
-|cudaMemcpyPeer|TODO|
-|cudaMemcpyPeerAsync|TODO|
-|cudaMemcpyToArray|TODO|
-|cudaMemcpyToArrayAsync|TODO|
+|cudaMemcpyPeer|alpaka::mem::copy(memBufDst, memBufSrc, extents1D)|
+|cudaMemcpyPeerAsync|alpaka::mem::copy(memBufDst, memBufSrc, extents1D, stream)|
+|cudaMemcpyToArray|-|
+|cudaMemcpyToArrayAsync|-|
 |cudaMemcpyToSymbol|-|
 |cudaMemcpyToSymbolAsync|-|
-|cudaMemset|alpaka::mem::set(memBufDst, std::uint8_t byte, extents1D)|
-|cudaMemset2D|alpaka::mem::set(memBufDst, std::uint8_t byte, extents2D)|
-|cudaMemset2DAsync|alpaka::mem::set(memBufDst, std::uint8_t byte, extents2D, stream)|
-|cudaMemset3D|alpaka::mem::set(memBufDst, std::uint8_t byte, extents3D)|
-|cudaMemset3DAsync|alpaka::mem::set(memBufDst, std::uint8_t byte, extents3D, stream)|
-|cudaMemsetAsync|alpaka::mem::set(memBufDst, std::uint8_t byte, extents1D, stream)|
+|cudaMemset|alpaka::mem::set(memBufDst, byte, extents1D)|
+|cudaMemset2D|alpaka::mem::set(memBufDst, byte, extents2D)|
+|cudaMemset2DAsync|alpaka::mem::set(memBufDst, byte, extents2D, stream)|
+|cudaMemset3D|alpaka::mem::set(memBufDst, byte, extents3D)|
+|cudaMemset3DAsync|alpaka::mem::set(memBufDst, byte, extents3D, stream)|
+|cudaMemsetAsync|alpaka::mem::set(memBufDst, byte, extents1D, stream)|
 |make_cudaExtent|alpaka::extent::BasicExtent<alpaka::dim::Dim<N>>|
 |make_cudaPitchedPtr|-|
 
-
-
-Not accessible but hidden in the kernel interface
-===
 *Execution Control*
 
 |CUDA|alpaka|
 |---|---|
-|cudaConfigureCall|<ul><li>alpaka::createKernelExecutor<TAcc, TKernel>()(alpaka::WorkExtent)</li><li>alpaka::BlockSharedExternMemSizeBytes< TKernel< TAcc > >::getBlockSharedExternMemSizeBytes<...>(...)</li></ul>|
+|cudaConfigureCall|<ul><li>alpaka::exec::create<TAcc>(workExtent, stream)</li><li>alpaka::kernel::BlockSharedExternMemSizeBytes< TKernel< TAcc > >::getBlockSharedExternMemSizeBytes<...>(...)</li></ul>|
 |cudaFuncGetAttributes|-|
 |cudaFuncSetCacheConfig|-|
 |cudaFuncSetSharedMemConfig|-|
-|cudaLaunch|alpaka::createKernelExecutor<TAcc, TKernel>()(alpaka::WorkExtent)(...)|
-|cudaSetDoubleForDevice|-|
-|cudaSetDoubleForHost|-|
-|cudaSetupArgument|-|
+|cudaLaunch|alpaka::exec::create<TAcc>(workExtent, stream)(kernel, params...)|
+|cudaSetDoubleForDevice|n/a (alpaka assumes double support)|
+|cudaSetDoubleForHost|n/a (alpaka assumes double support)|
+|cudaSetupArgument|alpaka::exec::create<TAcc>(workExtent, stream)(kernel, params...)|
 
 *Occupancy*
 
@@ -147,7 +143,7 @@ Not accessible but hidden in the kernel interface
 
 |CUDA|alpaka|
 |---|---|
-|cudaPointerGetAttributes|-|
+|cudaPointerGetAttributes|alpaka::mem::getPtrDev(view, device)|
 
 *Peer Device Memory Access*
 
