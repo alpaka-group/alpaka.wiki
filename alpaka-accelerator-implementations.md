@@ -16,13 +16,3 @@ Accelerator implementations:
 |syncBlockKernels|n/a|barrier|barrier|#pragma omp barrier|#pragma omp barrier|__syncthreads|
 |atomicOp|n/a|std::lock_guard< std::mutex >|n/a|#pragma omp critical|#pragma omp critical|atomicXXX|
 |ALPAKA_FCT_HOST_ACC, ALPAKA_FCT_ACC, ALPAKA_FCT_HOST|inline|inline|inline|inline|inline|\__device__, \__host__, \__forceinline__|
-
-
-**Kernel extern**
-
-|alpaka|Serial|std::thread|Boost.Fiber|OpenMP 2.0|OpenMP 4.0|CUDA 7.0|
-|---|---|---|---|---|---|---|
-|Events|n/a (synchronous)|n/a (synchronous)|n/a (synchronous)|n/a (synchronous)|n/a (synchronous)|cudaEventCreateWithFlags, cudaEventDestroy, cudaEventRecord, cudaEventSynchronize, cudaEventQuery|
-|Memory|new , delete[], std::memcpy, std::memset|new , delete[], std::memcpy, std::memset|new , delete[], std::memcpy, std::memset|new , delete[], std::memcpy, std::memset|new , delete[], std::memcpy, std::memset|cudaMalloc, cudaFree, cudaMemcpy, cudaMemset, cudaHostRegister, cudaHostUnregister|
-|Device-params|n/a|std::thread::hardware_concurrency()|n/a|::omp_get_max_threads()|::omp_get_thread_limit()|cudaGetDeviceCount, cudaGetDevice, cudaGetDeviceProperties|
-|Alignment|c++11 alignas|c++11 alignas|c++11 alignas|c++11 alignas|c++11 alignas|c++11 alignas|
