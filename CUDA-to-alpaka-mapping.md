@@ -26,7 +26,7 @@ The following tables list the functions available in the [CUDA Runtime API](http
 |cudaDeviceSynchronize|void alpaka::wait::wait(device)|
 |cudaGetDevice|<ul><li>alpaka::dev::GetDevManT< TAcc >::getCurrentDevice()</li><li>alpaka::dev::GetDevManT< TAcc >::getDeviceByIndex(std::size_t uiIndex)</li></ul>|
 |cudaGetDeviceCount|std::size_t alpaka::dev::GetDevManT< TAcc >::getDeviceCount()|
-|cudaGetDeviceProperties|<ul><li>alpaka::dev::DevProps alpaka::dev::getProps(device)</li><li>alpaka::acc::getAccDevProps(acc)</li></ul> *NOTE: not all properties available*|
+|cudaGetDeviceProperties|<ul><li>alpaka::dev::DevProps alpaka::dev::getProps(device)</li><li>alpaka::acc::getAccDevProps(acc)</li></ul> *NOTE: Only some properties available*|
 |cudaIpcCloseMemHandle|-|
 |cudaIpcGetEventHandle|-|
 |cudaIpcGetMemHandle|-|
