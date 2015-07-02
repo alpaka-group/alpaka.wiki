@@ -1,14 +1,14 @@
-Kernel functor requirements:
+Kernel function object requirements:
 
 ```C++
-struct MyFunctor         
+struct MyKernelFnObj         
 {
     template<
         typename TAcc>         // Templated on the accelerator type.
-    ALPAKA_FCT_ACC             // Macro marking the function to be executable on all accelerators.
+    ALPAKA_FN_ACC              // Macro marking the function to be executable on all accelerators.
     void operator()(           // The function / kernel to execute.
         TAcc const & acc,      // The interfaced accelerator implementation.
-        ... ) const                  
+        ... ) const            // Must be 'const'.      
     {
         ... 
     }
