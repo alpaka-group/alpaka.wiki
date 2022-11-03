@@ -13,8 +13,12 @@
 
 # Release
 
-
-
+* Set release date in CHANGELOG.md and commit to release/develop branch.
+* Draft a new release on GitHub: https://github.com/alpaka-group/alpaka/releases.
+    * Let Github created a tag from the release/develop branch naming it {MAJOR_VERSION}.{MINOR_VERSION}.{PATCH_VERSION}
+    * Release title: "{MAJOR_VERSION}.{MINOR_VERSION}.{PATCH_VERSION}: <arbitrary pun or internet meme>"
+    * Summarize the main changes of this release and put a link to the changelog into the description.
+    * Publish
 
 # Post-release
 
