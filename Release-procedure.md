@@ -36,5 +36,7 @@
         * Optional test: `./vcpkg install alpaka` should succeed now.
     * Commit changes: `git add -u && git commit -m "[alpaka] Update to version <version>"`
     * Run `./vcpkg x-add-version alpaka` and amend the last commit: `git add -u && git commit --amend --no-edit`
-    * Push your branch and create a PR
-    * Work with maintainers to get the PR merged
+    * Push your branch and create a draft PR.
+        * You may be requested to check the maintainer guides etc. if any functionality has been deprecated.
+        * Make sure the CI passes.
+    * Set the PR as ready to review and work with maintainers to get the PR merged
