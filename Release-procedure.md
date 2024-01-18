@@ -25,17 +25,16 @@
 * Update vcpkg package (just from bgruber's memories, not tested yet)
     * Fork the [vcpkg repository](https://github.com/microsoft/vcpkg)
     * Create a new branch
-    * Run `./bootstrap.sh` (or `.bat`)
+    * Run `./bootstrap.sh` (or `.bat` on Windows)
     * Update `ports/alpaka/portfile.cmake`
         * Update alpaka version
     * Update `ports/alpaka/vcpkg.json`
         * Update alpaka version
         * If any dependencies changed, update them here
-    * Commit changes
-    * Run `./vcpkg x-add-version alpaka`, commit changes
-    * Try `./vcpkg install alpaka`. It will fail with an error about a mismatching hash
+    * Try `./vcpkg install alpaka | grep "Actual hash"`. Installation will fail with an error about a mismatching hash
         * Copy the correct hash and update it in `ports/alpaka/portfile.cmake`
-    * Commit changes
-    * Run `./vcpkg x-add-version alpaka --overwrite-version`, commit changes
-    * Squash and push your commits and create a PR
+        * Optional test: Retrying installation should succeed now.
+    * Commit changes: `git add -u && git commit -m "[alpaka] Update to version <version>"`
+    * Run `./vcpkg x-add-version alpaka` and amend the last commit: `git add -u && git commit --amend --no-edit`
+    * Push your branch and create a PR
     * Work with maintainers to get the PR merged
