@@ -33,7 +33,7 @@
         * If any dependencies changed, update them here
     * Try `./vcpkg install alpaka | grep "Actual hash"`. Installation will fail with an error about a mismatching hash
         * Copy the correct hash and update it in `ports/alpaka/portfile.cmake`
-        * Optional test: Retrying installation should succeed now.
+        * Optional test: `./vcpkg install alpaka` should succeed now.
     * Commit changes: `git add -u && git commit -m "[alpaka] Update to version <version>"`
     * Run `./vcpkg x-add-version alpaka` and amend the last commit: `git add -u && git commit --amend --no-edit`
     * Push your branch and create a PR
