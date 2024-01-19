@@ -26,8 +26,6 @@
     * Fork the [vcpkg repository](https://github.com/microsoft/vcpkg)
     * Create a new branch
     * Run `./bootstrap.sh` (or `.bat` on Windows)
-    * Update `ports/alpaka/portfile.cmake`
-        * Update alpaka version
     * Update `ports/alpaka/vcpkg.json`
         * Update alpaka version
         * If any dependencies changed, update them here
